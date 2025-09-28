@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int          @id @default(autoincrement())
+  name       String
+  email      String       @unique
+  password   String
+  role       String       @default("STAFF")
+  faces      Face[]
+  attendance Attendance[]
+}
+
+model Face {
+  id        Int    @id @default(autoincrement())
+  userId    Int
+  embedding Json
+  user      User   @relation(fields: [userId], references: [id])
+}
+
+model Attendance {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  type      String
+  timestamp DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
