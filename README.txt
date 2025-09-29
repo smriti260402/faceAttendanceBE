@@ -20,8 +20,8 @@ Tech Stack ------------->
 Quick Start ----------->
 
     1.Clone the repo:
-        git clone https://github.com/smriti260402/faceAttendance-BE.git
-        cd face-attendance-backend
+        git clone https://github.com/smriti260402/faceAttendanceBE.git
+        cd faceAttendanceBE
     2.Install dependencies:
         npm install
     3.Setup Prisma & DB:
@@ -32,7 +32,7 @@ Quick Start ----------->
         JWT_SECRET="your_secret_key"
         PORT=5000
     5.Start server:
-        npm run dev
+        nodemon server.js
 
 API Endpoints --------------->
     | Feature        | Method | Endpoint                              |
